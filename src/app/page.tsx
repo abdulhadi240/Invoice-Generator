@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import InvoiceSheet from "./InvoiceSheet";
 import { InvoiceData, LineItem } from "./invoice-types";
 
@@ -15,37 +15,33 @@ const INITIAL: InvoiceData = {
   invoiceId: "1234112266666",
   currency: "$",
   billTo: {
-    name: "William L. Clark",
-    company: "Digital Marketing Company Ltd.",
-    phone: "Phone : +000 123 456 789",
-    address: "2425 Hc 1, Glennallen, Alaska\n99588, USA",
+    name: "Yong Wang",
+    company: "Cloudberry AI",
+    phone: "Phone : +1 (530) 219-8266",
+    address: "",
   },
   billFrom: {
-    name: "Fernando Cruz",
-    company: "Graphic Designer Company Ltd.",
-    phone: "Phone : +000 123 456 789",
-    address: "2425 Hc 1, Glennallen, Alaska\n99588, USA",
+    name: "Abdul Hadi Arbi",
+    company: "Arbi Enterprise",
+    phone: "Phone : +923120202881",
+    address: "",
   },
   items: [
-    { id: newId(), description: "Business Card Design", price: 20, qty: 3 },
-    { id: newId(), description: "Logo Design", price: 20, qty: 3 },
-    { id: newId(), description: "Flyer Design", price: 25, qty: 3 },
-    { id: newId(), description: "Brochure Design", price: 30, qty: 3 },
-    { id: newId(), description: "Packaging Design", price: 50, qty: 3 },
-    { id: newId(), description: "Mockup Design", price: 60, qty: 3 },
+    { id: newId(), description: "Marketing (AXLE)", price: 248, qty: 1 },
+    { id: newId(), description: "Development (AXLE)", price: 354, qty: 1 },
   ],
-  accountHolder: "William L. Clark",
-  accountNumber: "333 2156 6354",
+  accountHolder: "Abdul hadi",
+  accountNumber: "30000009776931",
   accountType: "Checking",
-  routingNumber: "021000021",
-  bankName: "Bank of America",
-  bankAddress: "270 Park Avenue, New York, NY 10017",
-  taxAmount: 20,
+  routingNumber: "028000024",
+  bankName: "JP Morgan Chase NA",
+  bankAddress: "New York NY, US",
+  taxAmount: 0,
   discountAmount: 0,
   thanksHeading: "Thanks for your business",
   note: "We truly appreciate your business and the opportunity to work with you. Payment is due within 15 days of the invoice date. If you have any questions about this invoice, please feel free to contact us.",
-  signatureImage: null,
-  signatureName: "William Clark",
+  signatureImage: "/signature.png",
+  signatureName: "Abdul Hadi",
 };
 
 /* ---------- small form primitives ---------- */
@@ -122,8 +118,33 @@ function Section({
 
 /* ---------- page ---------- */
 
+const SHEET_WIDTH = 794; // A4 width at 96dpi
+
 export default function Home() {
   const [data, setData] = useState<InvoiceData>(INITIAL);
+
+  // Scale the fixed-width A4 preview down to fit narrow screens.
+  const previewRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const [dbg, setDbg] = useState("");
+
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!el) return;
+    const update = () => {
+      const available = el.clientWidth;
+      setScale(Math.min(1, available / SHEET_WIDTH));
+      const aside = document.querySelector("aside");
+      const main = document.querySelector("main");
+      setDbg(
+        `iw=${window.innerWidth} prev=${available} aside=${Math.round(aside?.getBoundingClientRect().width || 0)} main=${Math.round(main?.getBoundingClientRect().width || 0)} body=${document.body.scrollWidth}`,
+      );
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const set = <K extends keyof InvoiceData>(key: K, value: InvoiceData[K]) =>
     setData((d) => ({ ...d, [key]: value }));
@@ -169,21 +190,24 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-1 bg-neutral-100">
+    <div className="min-h-screen overflow-x-hidden bg-neutral-100 lg:flex lg:flex-1">
+      <div className="no-print fixed left-0 top-0 z-50 bg-red-600 px-1 text-[10px] text-white">
+        {dbg}
+      </div>
       {/* ---------- Control panel ---------- */}
-      <aside className="no-print fixed left-0 top-0 z-10 h-screen w-[420px] overflow-y-auto border-r border-neutral-200 bg-white">
+      <aside className="no-print w-full border-b border-neutral-200 bg-white lg:fixed lg:left-0 lg:top-0 lg:z-10 lg:h-screen lg:w-[420px] lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-2 border-b border-neutral-200 px-5 py-4">
-          <div>
+          <div className="min-w-0">
             <h1 className="text-base font-bold text-neutral-900">
               Invoice Generator
             </h1>
-            <p className="text-[11px] text-neutral-500">
+            <p className="truncate text-[11px] text-neutral-500">
               Fill in the details — the preview updates live.
             </p>
           </div>
           <button
             onClick={() => window.print()}
-            className="rounded-md bg-neutral-900 px-3 py-2 text-sm font-semibold text-white hover:bg-neutral-700"
+            className="shrink-0 whitespace-nowrap rounded-md bg-neutral-900 px-3 py-2 text-sm font-semibold text-white hover:bg-neutral-700"
           >
             Print / PDF
           </button>
@@ -434,8 +458,13 @@ export default function Home() {
       </aside>
 
       {/* ---------- Preview ---------- */}
-      <main className="print-area ml-[420px] flex-1 overflow-auto p-8">
-        <InvoiceSheet data={data} />
+      <main className="print-area min-w-0 flex-1 overflow-auto p-4 sm:p-6 lg:ml-[420px] lg:p-8">
+        <div ref={previewRef} className="w-full">
+          {/* zoom scales the fixed A4 sheet to fit; reset to 1 for printing */}
+          <div className="invoice-view mx-auto" style={{ zoom: scale }}>
+            <InvoiceSheet data={data} />
+          </div>
+        </div>
       </main>
     </div>
   );

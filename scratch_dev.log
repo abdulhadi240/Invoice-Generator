@@ -218,3 +218,92 @@ https://react.dev/link/hydration-mismatch
  GET / 200 in 161ms (next.js: 113ms, application-code: 48ms)
  GET / 200 in 201ms (next.js: 7ms, application-code: 193ms)
  GET / 200 in 119ms (next.js: 11ms, application-code: 107ms)
+✓ Compiled in 76ms
+ GET / 200 in 200ms (next.js: 137ms, application-code: 63ms)
+✓ Compiled in 146ms
+ GET / 200 in 167ms (next.js: 106ms, application-code: 61ms)
+✓ Compiled in 104ms
+ GET / 200 in 189ms (next.js: 132ms, application-code: 56ms)
+✓ Compiled in 70ms
+ GET / 200 in 183ms (next.js: 121ms, application-code: 62ms)
+✓ Compiled in 206ms
+ GET / 200 in 185ms (next.js: 7ms, application-code: 178ms)
+ GET / 200 in 101ms (next.js: 10ms, application-code: 91ms)
+ GET / 200 in 89ms (next.js: 10ms, application-code: 79ms)
+✓ Compiled in 120ms
+ GET / 200 in 155ms (next.js: 106ms, application-code: 49ms)
+✓ Compiled in 81ms
+ GET / 200 in 132ms (next.js: 88ms, application-code: 44ms)
+ GET / 200 in 178ms (next.js: 7ms, application-code: 171ms)
+ GET / 200 in 87ms (next.js: 8ms, application-code: 79ms)
+✓ Compiled in 124ms
+ GET / 200 in 134ms (next.js: 89ms, application-code: 45ms)
+ GET / 200 in 171ms (next.js: 7ms, application-code: 164ms)
+ GET / 200 in 96ms (next.js: 10ms, application-code: 87ms)
+ GET / 200 in 85ms (next.js: 7ms, application-code: 78ms)
+ GET / 200 in 84ms (next.js: 7ms, application-code: 77ms)
+✓ Compiled in 63ms
+ GET / 200 in 217ms (next.js: 123ms, application-code: 93ms)
+ GET / 200 in 43ms (next.js: 7ms, application-code: 35ms)
+ GET / 200 in 176ms (next.js: 7ms, application-code: 169ms)
+ GET / 200 in 89ms (next.js: 8ms, application-code: 81ms)
+✓ Compiled in 72ms
+ GET / 200 in 204ms (next.js: 101ms, application-code: 102ms)
+ GET / 200 in 58ms (next.js: 8ms, application-code: 50ms)
+✓ Compiled in 87ms
+ GET / 200 in 174ms (next.js: 91ms, application-code: 83ms)
+ GET / 200 in 47ms (next.js: 7ms, application-code: 40ms)
+ GET / 200 in 183ms (next.js: 7ms, application-code: 176ms)
+ GET / 200 in 100ms (next.js: 9ms, application-code: 91ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" className="geist_a715...">
+                          <body
+                            className="min-h-full flex flex-col"
+-                           cz-shortcut-listen="true"
+                          >
+                  ...
+ 
+    at <unknown> (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+    at runWithFiberInDEV (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:74)
+    at emitPendingHydrationWarnings (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3438:13)
+    at completeWork (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:6885:102)
+    at runWithFiberInDEV (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:965:131)
+    at completeUnitOfWork (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9622:23)
+    at performUnitOfWork (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9557:28)
+    at workLoopConcurrentByScheduler (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9551:58)
+    at renderRootConcurrent (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9534:71)
+    at performWorkOnRoot (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:9061:150)
+    at performWorkOnRootViaSchedulerTask (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:10255:9)
+    at MessagePort.performWorkUntilDeadline (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js:2647:64) (file://C:/developer/Invoice generator/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js:3439:25)
+✓ Compiled in 76ms
+ GET / 200 in 319ms (next.js: 148ms, application-code: 171ms)
+ GET / 200 in 92ms (next.js: 12ms, application-code: 81ms)
+ GET / 200 in 246ms (next.js: 9ms, application-code: 237ms)

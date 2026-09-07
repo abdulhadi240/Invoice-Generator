@@ -43,6 +43,11 @@ body {
     background: #ffffff !important;
   }
 
+  /* Always print the sheet at full A4 size, regardless of on-screen scaling */
+  .invoice-view {
+    zoom: 1 !important;
+  }
+
   .invoice-sheet {
     box-shadow: none !important;
     margin: 0 !important;
